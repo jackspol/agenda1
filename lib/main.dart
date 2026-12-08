@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/config/app_config.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/intro/presentation/intro_splash.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,15 +29,19 @@ class AgendaApp extends ConsumerWidget {
       locale: const Locale('pt', 'BR'),
       supportedLocales: const [Locale('pt', 'BR')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      // No app de teste, a faixa no canto superior esquerdo.
-      builder: (context, child) => AppConfig.isTestApp
-          ? Banner(
-              message: 'TESTE',
-              location: BannerLocation.topStart,
-              color: Colors.deepOrange,
-              child: child!,
-            )
-          : child!,
+      // Abertura com frases estoicas por cima de tudo; no app de teste, a
+      // faixa no canto superior esquerdo.
+      builder: (context, child) {
+        final app = IntroGate(child: child!);
+        return AppConfig.isTestApp
+            ? Banner(
+                message: 'TESTE',
+                location: BannerLocation.topStart,
+                color: Colors.deepOrange,
+                child: app,
+              )
+            : app;
+      },
     );
   }
 }
