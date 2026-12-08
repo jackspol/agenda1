@@ -5,6 +5,7 @@ import 'package:agenda/features/agenda/domain/appointment.dart';
 import 'package:agenda/features/agenda/domain/i_agenda_repository.dart';
 import 'package:agenda/features/agenda/domain/objective.dart';
 import 'package:agenda/features/agenda/presentation/agenda_provider.dart';
+import 'package:agenda/features/intro/presentation/intro_splash.dart';
 import 'package:agenda/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,6 +61,8 @@ Future<void> _openApp(
         todayProvider.overrideWithValue(_now),
         agendaRepositoryProvider.overrideWithValue(repo),
         voiceInputProvider.overrideWithValue(voice ?? _FakeVoice()),
+        // A abertura tem os testes dela (intro_test.dart).
+        showIntroProvider.overrideWithValue(false),
       ],
       child: const AgendaApp(),
     ),
